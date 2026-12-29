@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{color-scheme:dark;--bg:17 18 16;--side:23 23 21;--surface:32 31 27;--raised:41 39 31;--line:57 54 45;--line2:87 81 66;--ink:241 235 221;--ink2:214 207 191;--sub:170 163 149;--faint:138 132 120;--acc:182 138 74;--acct:207 167 102;--acc2:214 197 162;--ok:54 138 101;--okt:111 191 152;--warn:212 154 63;--warnt:227 180 100;--crit:198 93 80;--critt:229 140 128;--info:100 141 167;--infot:147 184 207;}
+:root[data-theme="light"]{color-scheme:light;--bg:245 242 233;--side:235 229 216;--surface:255 254 250;--raised:241 235 221;--line:220 213 199;--line2:189 179 159;--ink:23 23 21;--ink2:61 58 51;--sub:107 102 90;--faint:119 113 100;--acc:146 112 61;--acct:115 85 40;--acc2:98 84 61;--ok:54 138 101;--okt:37 102 74;--warn:212 154 63;--warnt:133 90 18;--crit:198 93 80;--critt:158 63 52;--info:100 141 167;--infot:63 104 128;}
+@layer base{
+html,body,#root{height:100%;background:rgb(var(--bg));color:rgb(var(--ink))}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;letter-spacing:-.012em}
+:focus-visible{outline:2px solid rgb(var(--acc));outline-offset:2px}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:rgb(var(--line2));border-radius:9px}
+input,select,textarea{color:rgb(var(--ink))}
+th{font-family:Manrope,sans-serif;border-bottom-color:rgb(var(--line2))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+}
+.atlas-contour{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200' fill='none' stroke='%23B68A4A' stroke-opacity='.14'%3E%3Cpath d='M-10 150C40 90 90 190 140 130S230 80 270 120M-10 170C50 110 95 205 150 150S235 105 270 140M-10 190C60 140 100 220 165 170S240 130 270 160'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:bottom}
+.atlas-grid{background-image:linear-gradient(rgb(var(--line)/.28) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--line)/.28) 1px,transparent 1px);background-size:48px 48px}
+.leaflet-container{background:rgb(var(--raised));font-family:Inter,sans-serif}
+.leaflet-tile-pane{filter:brightness(.78) saturate(.65)}
+[data-theme="light"] .leaflet-tile-pane{filter:sepia(.12) saturate(.85)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-control-zoom a,.leaflet-control-attribution{background:rgb(var(--surface))!important;color:rgb(var(--ink))!important;border-color:rgb(var(--line))!important}
+.leaflet-control-attribution a{color:rgb(var(--acct))!important}

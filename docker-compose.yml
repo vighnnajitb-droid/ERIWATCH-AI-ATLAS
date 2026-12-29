@@ -1,0 +1,22 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: eriwatch-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eriwatch
+      POSTGRES_PASSWORD: eriwatch_dev_change_me
+      POSTGRES_DB: eriwatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - eriwatch_pgdata:/var/lib/postgresql/data
+      - ./backend/sql/postgis_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eriwatch -d eriwatch"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  eriwatch_pgdata:
